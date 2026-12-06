@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "recomps": [
+    {
+      "id": "cadence-recomp",
+      "file": "cadence-recomp.js",
+      "version": 1,
+      "sha256": "3a82d89ad29c9484f8b293371fda9fb9d2b9e8949658406f2e5abab5667dc1cd"
+    },
+    {
+      "id": "dkb-recomp",
+      "file": "dkb-recomp.js",
+      "version": 1,
+      "sha256": "73b2bc4355c8a8ed4082af2db7911cc87519a9e39708584ae8e2286061fc729e"
+    },
+    {
+      "id": "gow-2005",
+      "file": "gow-2005.js",
+      "version": 1,
+      "sha256": "fb460347a0215629e603d594bd6beff61a06ee38021cf84d69c468c6e321ece2"
+    },
+    {
+      "id": "gow-coo",
+      "file": "gow-coo.js",
+      "version": 1,
+      "sha256": "20c9233461c15170ca27656c2bc3169f16b1a7d20309434179b680ccd94cdc9e"
+    },
+    {
+      "id": "gow-gos",
+      "file": "gow-gos.js",
+      "version": 1,
+      "sha256": "1837aaaabfa19a5712b5cdde58fb91592fd82c7841e4eb99d6d174ac3d6dd719"
+    },
+    {
+      "id": "gow3-spartanport",
+      "file": "gow3-spartanport.js",
+      "version": 1,
+      "sha256": "5b1c76dc83ee55338f8ffbef41c18f2e4cbb6c2a5317bae6402ff41f42e4c318"
+    },
+    {
+      "id": "lasrecomp",
+      "file": "lasrecomp.js",
+      "version": 1,
+      "sha256": "1c7bac87fac57bc4ce8f366fb73f9a6be66a4b4e0db11fba716c8037a214436f"
+    },
+    {
+      "id": "leonida",
+      "file": "leonida.js",
+      "version": 1,
+      "sha256": "69978070aaab7fd61713b3930d0c5a920e05c708e10a30d8034483d108768236"
+    },
+    {
+      "id": "longshot",
+      "file": "longshot.js",
+      "version": 2,
+      "sha256": "54a78241354bd3169faf4ef776e391b49e14fc0b55ee0b97d8b1889aabcfa9dd"
+    },
+    {
+      "id": "rekarina",
+      "file": "rekarina.js",
+      "version": 1,
+      "sha256": "934c3ae7697b3ce9981d320eb93c8c3f3cb2c9b250bfa7993f9aa501fafc9fc5"
+    },
+    {
+      "id": "savagewind",
+      "file": "savagewind.js",
+      "version": 1,
+      "sha256": "9757273b988cf185105cb58058caa00fbe8bd866e8d16447d40d34fabb075176"
+    },
+    {
+      "id": "totk-recomp",
+      "file": "totk-recomp.js",
+      "version": 1,
+      "sha256": "38ca1fdb5a52b131b212749c906a299c82e9a5224888072518480020cff1e513"
+    }
+  ]
+}
