@@ -21,6 +21,32 @@
      "sha256": "fc313a33e3e68e0645b4702bed5cac24ecc330dda0fb34bd863d16a279eb4e56"
     }
    }
+  },
+  {
+   "console": "xboxseries",
+   "ids": [
+    "7952987A"
+   ],
+   "title": "Grand Theft Auto VI (Xbox Series, played through the Catridge Build)",
+   "art": {
+    "cover": {
+     "file": "xboxseries/7952987A/cover.png",
+     "sha256": "1ac8f0630ed935a1be6eada2864ed60b11fc964d0c95997812c0894f01316f46",
+     "frame": {
+      "x": 44.50550393972538,
+      "y": 31.753449043168672,
+      "zoom": 1.07
+     }
+    },
+    "background": {
+     "file": "xboxseries/7952987A/background.png",
+     "sha256": "d01ac9fdbf92c62f3708f2ff4ebda1d1d61fad30de101fee0c00defe1f63a546"
+    },
+    "logo": {
+     "file": "xboxseries/7952987A/logo.png",
+     "sha256": "6b1f6822c8d2997a983806f79a2cd2e93a432668ea84b34bd323ffeb1f28914a"
+    }
+   }
   }
  ]
 }
