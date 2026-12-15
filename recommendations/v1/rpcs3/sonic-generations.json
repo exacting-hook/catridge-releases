@@ -26,6 +26,11 @@
       "id": "rpcs3.min_scalable",
       "value": "440",
       "note": "Properly scales Depth of Field and prevents broken brightness when using Resolution Scaling."
+    },
+    {
+      "id": "rpcs3.rcb",
+      "value": "true",
+      "note": "Fixes black flickering textures."
     }
   ],
   "patches": [],

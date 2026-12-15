@@ -39,6 +39,11 @@
       "id": "rpcs3.wcb",
       "value": "true",
       "note": "Fixes missing character portraits and photos."
+    },
+    {
+      "id": "rpcs3.tiling",
+      "value": "true",
+      "note": "Fixes graphical corruption on some visual effects."
     }
   ],
   "patches": [

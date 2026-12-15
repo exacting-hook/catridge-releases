@@ -53,7 +53,7 @@
     {
       "id": "rpcs3.strict",
       "value": "true",
-      "note": "Fixes flickering artifacts in some areas of the game. Can greatly reduce performance, especially when resolution scaling."
+      "note": "Fixes flickering artifacts in some areas of the game. Reduces performance. See specials note for more details."
     },
     {
       "id": "rpcs3.async_textures",

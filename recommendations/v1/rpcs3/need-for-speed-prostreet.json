@@ -27,6 +27,16 @@
       "note": "Improves performance."
     },
     {
+      "id": "rpcs3.shader_precision",
+      "value": "Ultra",
+      "note": "Fixes broken motion blur."
+    },
+    {
+      "id": "rpcs3.min_scalable",
+      "value": "320",
+      "note": "Fixes pixelated tire smoke when resolution scaling."
+    },
+    {
       "id": "rpcs3.mt_rsx",
       "value": "true",
       "note": "Improves performance depending on the hardware."
@@ -34,7 +44,7 @@
     {
       "id": "rpcs3.async_textures",
       "value": "true",
-      "note": "Enabling this option with stronger GPU gains substantial performance boost."
+      "note": "Enabling this option with a stronger GPU can yield a substantial performance boost."
     },
     {
       "id": "rpcs3.sleep_timers",
@@ -47,24 +57,9 @@
       "note": "May improve performance."
     },
     {
-      "id": "rpcs3.lib_libvdec",
+      "id": "rpcs3.accurate_dma",
       "value": "true",
-      "note": "Required to improve stability"
-    },
-    {
-      "id": "rpcs3.driver_wakeup",
-      "value": "800",
-      "note": "Increases stability during loading, tiny performance impact."
-    },
-    {
-      "id": "rpcs3.ppu_128",
-      "value": "-1",
-      "note": "Helps with stability."
-    },
-    {
-      "id": "rpcs3.ppu_threads",
-      "value": "1",
-      "note": "Fixes crashes on drag and time attack races, but crashes still happens during grip races."
+      "note": "Reduces random freezes. Reduces performance and causes audio cackling. Disable this setting for Karol Monroe's showdown to prevent a guaranteed freeze."
     }
   ],
   "patches": []

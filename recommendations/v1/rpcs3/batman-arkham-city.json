@@ -22,11 +22,6 @@
       "note": "Anything other than auto can cause visual issues."
     },
     {
-      "id": "rpcs3.shader_precision",
-      "value": "Low",
-      "note": "Needed if you're on an RTX 20/30/40/50 card only, workaround for {{issue|14113}}."
-    },
-    {
       "id": "rpcs3.min_scalable",
       "value": "320",
       "note": "Fixes broken red shadows and depth of field (buildings) when using resolution scaling."

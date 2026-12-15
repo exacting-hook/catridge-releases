@@ -41,6 +41,11 @@
       "id": "rpcs3.psn",
       "value": "RPCN",
       "note": "Login required when Network Status is set to Connected. <br/>Prevents the game from hanging on boot."
+    },
+    {
+      "id": "rpcs3.hdd_speed",
+      "value": "true",
+      "note": "Resolves crashing and missing music/voices."
     }
   ],
   "patches": []

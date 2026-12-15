@@ -41,13 +41,13 @@
     },
     {
       "id": "rpcs3.mt_rsx",
-      "value": "false",
-      "note": "Hurts performance even on a 13900K."
+      "value": "true",
+      "note": "Depends on CPU. It usually improves performance on high-core processors."
     },
     {
       "id": "rpcs3.async_textures",
-      "value": "false",
-      "note": "Hurts performance even on an RTX 4090."
+      "value": "true",
+      "note": "Depends on GPU. It usually improves performance."
     }
   ],
   "patches": [

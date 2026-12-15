@@ -31,6 +31,11 @@
       "id": "rpcs3.keyboard",
       "value": "Basic",
       "note": "Supports keyboard for multiplayer features."
+    },
+    {
+      "id": "rpcs3.hdd_speed",
+      "value": "true",
+      "note": "Resolves crashing and missing music/voices."
     }
   ],
   "patches": []

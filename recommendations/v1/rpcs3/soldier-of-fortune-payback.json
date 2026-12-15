@@ -20,6 +20,11 @@
       "id": "rpcs3.wcb",
       "value": "true",
       "note": "Fixes broken brightness adjustment in the sky."
+    },
+    {
+      "id": "rpcs3.bdrom_speed",
+      "value": "true",
+      "note": "Prevents infinite loading screens."
     }
   ],
   "patches": []
