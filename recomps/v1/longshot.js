@@ -75,6 +75,19 @@ catridge.recomp({
       "Longshot/user/save-work/{account}.journal",
       "Longshot/user/save-work/{account}.journal.tmp",
     ],
+    // v4.0.0 on: the same files under the profile folder the release's `recomplauncher.json` passes (`--profile
+    // {config}/Longshot`), listed in its `saves` (tag v4.0.0: `host/nn_fs.c` `save_mount`: `<saves>/save/<account>`,
+    // `<saves>/save-work/<account>` and its journal; `host/longshot_profile.h` `LONGSHOT_PROFILE_SAVES` = "saves").
+    relocated: [
+      {
+        accounts: "{config}/Longshot/saves/save",
+        pending: [
+          "{config}/Longshot/saves/save-work/{account}",
+          "{config}/Longshot/saves/save-work/{account}.journal",
+          "{config}/Longshot/saves/save-work/{account}.journal.tmp",
+        ],
+      },
+    ],
   },
 
   releases: {

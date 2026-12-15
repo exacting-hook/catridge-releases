@@ -1,5 +1,9 @@
 {
   "format": 1,
+  "manual": {
+    "file": "PLUGIN_API.md",
+    "sha256": "bcb8ebfbb27fb42fe1dbfb08d96d54b564272d4baac8886927259956d690d466"
+  },
   "recomps": [
     {
       "id": "cadence-recomp",
@@ -16,8 +20,8 @@
     {
       "id": "gow-2005",
       "file": "gow-2005.js",
-      "version": 1,
-      "sha256": "fb460347a0215629e603d594bd6beff61a06ee38021cf84d69c468c6e321ece2"
+      "version": 2,
+      "sha256": "dcb046f219468613b6fa8781e0a8a4bd2fd26df471a1cdca67e88476c1a8ce96"
     },
     {
       "id": "gow-coo",
@@ -38,22 +42,28 @@
       "sha256": "5b1c76dc83ee55338f8ffbef41c18f2e4cbb6c2a5317bae6402ff41f42e4c318"
     },
     {
+      "id": "gta6-build",
+      "file": "gta6-build.js",
+      "version": 4,
+      "sha256": "661933e388366782c6fdd06aa5b9f65d12c9b5bbfbf1bf4550289898cfa7e655"
+    },
+    {
       "id": "lasrecomp",
       "file": "lasrecomp.js",
       "version": 1,
       "sha256": "1c7bac87fac57bc4ce8f366fb73f9a6be66a4b4e0db11fba716c8037a214436f"
     },
     {
-      "id": "leonida",
-      "file": "leonida.js",
-      "version": 1,
-      "sha256": "69978070aaab7fd61713b3930d0c5a920e05c708e10a30d8034483d108768236"
-    },
-    {
       "id": "longshot",
       "file": "longshot.js",
-      "version": 3,
-      "sha256": "a3bcd5f51c47d4ede1fa8cd937f0923f41a8ce63fd23612a064a172a51458715"
+      "version": 4,
+      "sha256": "4ee7cf0beda144d01c9eaddc75f192ebe6cc01fb2eb093833ff5b9a0714f7dad"
+    },
+    {
+      "id": "rl-recompia",
+      "file": "recompia.js",
+      "version": 1,
+      "sha256": "9580f598b4d99d5091af6642954dc8821c30e71455982d1cf0dd953a9f4c8394"
     },
     {
       "id": "rekarina",

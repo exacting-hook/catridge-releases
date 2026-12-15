@@ -1,0 +1,42 @@
+# Catridge's weekly backup of the recompiled games it offers, so players can still install a project whose host is down
+# or has moved (Catridge's src-tauri/src/recomps/backups.rs reads it). Runs in exacting-hook/catridge-releases with its own
+# token: tools/recomp-plan.mjs picks each marketplace plugin's release (Catridge's rules), tools/recomp-backup.mjs checks
+# every file's SHA-256 and keeps it in the `recomp-backups` release. A project that's down keeps its last copy.
+#
+# Published from Catridge's repository (marketplace/releases-repo, tools/update-marketplace.mjs); edit it there.
+name: Recomp backups
+
+on:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays, 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check and print only, upload nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: recomp-backups
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Plan, download, check and upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          BUDGET_MINUTES: "100"
+        run: node tools/recomp-backup.mjs recomps/v1

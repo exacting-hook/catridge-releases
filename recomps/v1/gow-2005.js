@@ -50,7 +50,9 @@ catridge.recomp({
   releases: {
     api: "https://api.github.com/repos/danielalves96/gow-pc-port/releases",
     hosts: ["api.github.com", "github.com", ".githubusercontent.com"],
-    windows_asset: "God-Of-War-PC-Launcher_{version}_x64-portable.zip",
+    // Tags became `launcher-v<version>` (checked 2026-12-15: launcher-v0.1.0 to launcher-v0.4.0), so the version in the
+    // file name is matched with `*` (each release has one portable zip); `{version}` gave `launcher-v0.4.0` before Catridge 1.0.13.
+    windows_asset: "God-Of-War-PC-Launcher_*_x64-portable.zip",
     trust: "github-digest",
     max_bytes: 400000000,
   },
