@@ -178,6 +178,11 @@ try {
           keep(files.at(-1));
         }
       } catch (e) {
+        // The source archive is extra: a host that won't make one (Forgejo's archive off) never costs the build's copy.
+        if (f.kind === "source") {
+          report.failed.push(`${id}: source not kept (${e.message})`);
+          continue;
+        }
         ok = false;
         report.failed.push(`${id}: ${e.message}`);
         break;
