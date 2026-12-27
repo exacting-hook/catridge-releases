@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catridge: one library for every game you own</title>
+<meta name="description" content="A free Windows app that keeps your console and PC games in one library, and installs, updates and sets up the emulators behind them.">
+<meta name="theme-color" content="#15120f">
+<meta property="og:title" content="Catridge">
+<meta property="og:description" content="One library for every game you own. For Windows.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo Wide";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:116%;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@property --tint{syntax:"<color>";inherits:true;initial-value:#ff9350}
+:root{color-scheme:dark;--tint:#ff9350;--ink:#1a110b;--text:#f6efe8;--dim:#c5bab0;--line:rgba(255,240,228,.13);--pane:rgba(255,246,238,.05);transition:--tint .6s cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{background:#15120f;scroll-behavior:smooth}
+body{font:400 17px/1.55 Plex,"Segoe UI",system-ui,sans-serif;color:var(--text);overflow-x:hidden;
+  background:radial-gradient(60rem 42rem at 78% 8rem,color-mix(in oklab,var(--tint) 24%,transparent),transparent 70%),color-mix(in oklab,var(--tint) 5%,#15120f)}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+h1,h2,h3,.brand,.stage__name{font-family:"Archivo Wide","Segoe UI",sans-serif;font-stretch:116%;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tint);outline-offset:4px;border-radius:12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.cat{fill:none;stroke:none}
+.cat .f{fill:currentColor}.cat .t{fill:none;stroke:currentColor;stroke-width:18;stroke-linecap:round}
+header .past{color:var(--dim);font-size:15px;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:32px;align-items:center;padding:34px 0 40px}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02;font-weight:760}
+.lead{color:var(--dim);font-size:19px;max-width:32em;margin:22px 0 30px}
+.get{display:inline-flex;align-items:center;gap:14px;padding:17px 28px 17px 24px;border-radius:16px;background:var(--tint);color:var(--ink);font:600 19px/1.2 Plex,"Segoe UI",sans-serif;text-decoration:none;
+  box-shadow:0 18px 50px -14px color-mix(in oklab,var(--tint) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s cubic-bezier(.34,1.4,.64,1),filter .2s}
+.get:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.get:active{transform:translateY(1px)}
+.get svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.facts{color:var(--dim);font-size:15px;margin-top:14px;min-height:1.6em}
+.stage{display:grid;justify-items:center;text-align:center}
+.stage__art{width:min(340px,70vw);aspect-ratio:1;color:var(--tint);filter:drop-shadow(0 0 34px color-mix(in oklab,var(--tint) 45%,transparent))}
+.stage__art svg{width:100%;height:100%;display:block}
+.stage__art .line{fill:color-mix(in oklab,var(--tint) 7%,transparent);stroke:currentColor;stroke-width:.42;stroke-linecap:round;stroke-linejoin:round}
+.stage__name{font-weight:700;font-size:24px;margin-top:6px}
+.stage__text{color:var(--dim);font-size:16px;min-height:3.1em;max-width:22em}
+.shelf{display:grid;grid-template-columns:repeat(15,1fr);gap:8px;padding:12px;border:1px solid var(--line);border-radius:24px;background:var(--pane);box-shadow:inset 0 1px 0 rgba(255,246,238,.07)}
+.sys{--c:color-mix(in oklab,var(--own) 62%,white);appearance:none;border:0;background:none;color:var(--dim);cursor:pointer;border-radius:14px;padding:13px 2px 10px;font:400 13px/1.2 Plex,sans-serif;display:grid;justify-items:center;gap:8px;transition:background .2s,color .2s,transform .25s cubic-bezier(.34,1.4,.64,1)}
+.sys svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sys:hover{background:rgba(255,246,238,.07);color:var(--text)}
+.sys[aria-pressed=true]{background:var(--c);color:var(--ink);transform:translateY(-4px);font-weight:600}
+.sys[aria-pressed=true] svg{stroke:var(--ink)}
+section{padding:112px 0 0}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:720;max-width:18em}
+.does{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:40px}
+.does article{border:1px solid var(--line);background:var(--pane);border-radius:24px;padding:30px;box-shadow:inset 0 1px 0 rgba(255,246,238,.07)}
+.does h3{font-size:22px;line-height:1.2;font-weight:680;margin-bottom:10px}
+.does p{color:var(--dim)}
+.w7{grid-column:span 7}.w5{grid-column:span 5}
+.lit{background:color-mix(in oklab,var(--tint) 14%,transparent)!important}
+.bring{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.bring p+p{margin-top:16px}.bring div{color:var(--dim)}.bring strong{color:var(--text);font-weight:600}
+.last{text-align:center;padding-bottom:96px;display:grid;justify-items:center;gap:28px}
+.last .kit{width:104px;height:104px;color:var(--tint)}
+.hash{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--dim);overflow-wrap:anywhere;max-width:44em}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--dim);font-size:14px}
+.show__tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 18px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--pane);color:var(--dim);border-radius:14px;padding:12px 20px;font:600 16px/1.2 Plex,"Segoe UI",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tab:hover{color:var(--text)}
+.tab[aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:transparent}
+.hold{margin-left:auto;padding:10px 14px;display:grid;place-items:center}.hold svg{width:22px;height:22px;fill:currentColor}
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 40px 90px -30px rgba(0,0,0,.8)}
+video.shot{background:#15120f}
+.show__say{font-size:19px;margin-top:22px;min-height:1.55em}
+.show__note{color:var(--dim);font-size:14px;margin-top:4px}
+.look{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin-top:40px}
+.look button{appearance:none;border:0;padding:0;background:none;color:var(--dim);font:400 16px/1.4 Plex,"Segoe UI",sans-serif;text-align:left;cursor:zoom-in}
+.look span{display:block;margin-top:14px}
+.look__big{grid-column:1/-1}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;cursor:zoom-out}
+dialog img{display:block;max-width:96vw;max-height:94vh;border-radius:12px}
+dialog::backdrop{background:rgba(10,8,6,.88)}
+@media (max-width:900px){
+  .hero,.bring{grid-template-columns:1fr}.bring{gap:24px}
+  .hero{padding-top:12px}.stage__art{width:210px}
+  .shelf{grid-template-columns:repeat(5,1fr)}
+  .w7,.w5{grid-column:1/-1}.look{grid-template-columns:1fr}.hold{margin-left:0}.shot{border-radius:8px}section{padding-top:80px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .stage__art .line>*{stroke-dasharray:1;animation:draw 1s cubic-bezier(.4,0,.2,1) both}
+  @keyframes draw{from{stroke-dashoffset:1;fill-opacity:0}99%{stroke-dasharray:1;stroke-dashoffset:0}to{stroke-dasharray:none;stroke-dashoffset:0}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <mask id="eye" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="192" cy="114" r="6.5" fill="#000"/></mask>
+  <symbol id="kitten" viewBox="43 40 172 172"><g class="cat" mask="url(#eye)">
+    <path class="t" d="M78 146C54 140 48 112 56 92C60 80 72 78 74 90"/>
+    <path class="f" d="M75 160V189A9 9 0 0 0 93 189V160Z"/><path class="f" d="M95 164V189A9 9 0 0 0 113 189V164Z"/>
+    <path class="f" d="M133 164V189A9 9 0 0 0 151 189V164Z"/><path class="f" d="M153 150V189A9 9 0 0 0 171 189V150Z"/>
+    <path class="f" d="M143.82 94.23A3 3 0 0 1 139.24 91.18L143.83 65.91A7 7 0 0 1 155.24 61.82L168.91 73.39A3 3 0 0 1 168.6 78.2ZM171.45 78.44A3 3 0 0 1 171.44 73.54L186.56 62.74A7 7 0 0 1 197.57 67.49L201.07 93.17A3 3 0 0 1 196.37 96.02Z"/>
+    <path class="f" d="M66 152A52 32 0 1 0 170 152A52 32 0 1 0 66 152Z"/><path class="f" d="M130 116A42 42 0 1 0 214 116A42 42 0 1 0 130 116Z"/>
+  </g></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><svg aria-hidden="true"><use href="#kitten"/></svg>Catridge</a>
+    <a class="past" href="https://github.com/exacting-hook/catridge-releases/releases">All versions</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Every game you own, in one library.</h1>
+        <p class="lead">Catridge puts your console and PC games side by side, and takes care of the emulators behind them. Pick a game, press Play, and only the game shows.</p>
+        <a class="get" data-get href="https://github.com/exacting-hook/catridge-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <p class="facts" data-facts>Free, 64-bit. Updates itself.</p>
+      </div>
+      <div class="stage" aria-live="polite">
+        <div class="stage__art" id="art"><svg aria-hidden="true"><use href="#kitten"/></svg></div>
+        <p class="stage__name" id="name">Pick a system</p>
+        <p class="stage__text" id="text">The whole app takes on the color of what you're playing. So does this page.</p>
+      </div>
+    </div>
+    <div class="shelf" id="shelf" role="group" aria-label="Systems">
+        <button type="button" class="sys" data-name="PlayStation" data-text="Runs on DuckStation. Catridge installs it and keeps it up to date." style="--own:#9aa3ad" aria-pressed="false" aria-label="PlayStation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1.6" /><circle cx="10" cy="12.5" r="3.2" /><path d="M16 10.5h2.5M16 13h2.5" /></svg><span>PS1</span></button>
+        <button type="button" class="sys" data-name="PlayStation 2" data-text="Runs on PCSX2. Catridge installs it and keeps it up to date." style="--own:#2f5bd3" aria-pressed="false" aria-label="PlayStation 2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.4" /><path d="M7 7.5h10M10 11v6M12 11v6M14 11v6" /></svg><span>PS2</span></button>
+        <button type="button" class="sys" data-name="PlayStation 3" data-text="Runs on RPCS3. Catridge installs it and keeps it up to date." style="--own:#c8102e" aria-pressed="false" aria-label="PlayStation 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c0-5.5 2.5-9.5 7.5-9.5s7.5 4 7.5 9.5z" /><path d="M8 13.5h8" /></svg><span>PS3</span></button>
+        <button type="button" class="sys" data-name="PlayStation 4" data-text="Runs on shadPS4. Catridge installs it and keeps it up to date." style="--own:#1f6feb" aria-pressed="false" aria-label="PlayStation 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 5 7h14l1.5 2.5z" /><path d="M3.5 9.5h17L19 17H5z" /><path d="M8 13.2h8" /></svg><span>PS4</span></button>
+        <button type="button" class="sys" data-name="PlayStation Portable" data-text="Runs on PPSSPP. Catridge installs it and keeps it up to date." style="--own:#6b7280" aria-pressed="false" aria-label="PlayStation Portable"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5" /><rect x="7.5" y="9" width="9" height="6" rx="0.8" /><path d="M4.6 12h1.4M18 12h1.4" /></svg><span>PSP</span></button>
+        <button type="button" class="sys" data-name="PlayStation Vita" data-text="Runs on Vita3K. Catridge installs it and keeps it up to date." style="--own:#1a4fa3" aria-pressed="false" aria-label="PlayStation Vita"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6.5" width="21" height="11" rx="5.5" /><rect x="6.5" y="8.5" width="11" height="7" rx="0.8" /><circle cx="4.3" cy="13.6" r="0.8" /><circle cx="19.7" cy="13.6" r="0.8" /><path d="M3.6 10.4h1.4M4.3 9.7v1.4" /></svg><span>PS Vita</span></button>
+        <button type="button" class="sys" data-name="GameCube" data-text="Runs on Dolphin. Catridge installs it and keeps it up to date." style="--own:#6a4fc8" aria-pressed="false" aria-label="GameCube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="1.6" /><path d="M7.5 8V5.5h9V8" /><circle cx="12" cy="14" r="2.6" /></svg><span>GC</span></button>
+        <button type="button" class="sys" data-name="Wii" data-text="Runs on Dolphin. Catridge installs it and keeps it up to date." style="--own:#8fb8d8" aria-pressed="false" aria-label="Wii"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="18" rx="1.6" /><path d="M10.5 6v7" /><path d="M11 18.5h2" /></svg><span>Wii</span></button>
+        <button type="button" class="sys" data-name="Wii U" data-text="Runs on Cemu. Catridge installs it and keeps it up to date." style="--own:#0aa3c2" aria-pressed="false" aria-label="Wii U"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="3" /><rect x="7.5" y="8.5" width="9" height="7" rx="0.8" /><circle cx="5" cy="10" r="0.9" /><circle cx="19" cy="14" r="0.9" /></svg><span>Wii U</span></button>
+        <button type="button" class="sys" data-name="Nintendo Switch" data-text="Runs on Ryubing. Catridge installs it and keeps it up to date." style="--own:#e60012" aria-pressed="false" aria-label="Nintendo Switch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6" width="11" height="12" rx="0.8" /><path d="M6.5 6H5a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 5 18h1.5M17.5 6H19a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18h-1.5" /><circle cx="4.5" cy="10" r="0.8" /><circle cx="19.5" cy="14" r="0.8" /></svg><span>Switch</span></button>
+        <button type="button" class="sys" data-name="Nintendo DS" data-text="Runs on melonDS. Catridge installs it and keeps it up to date." style="--own:#9099a6" aria-pressed="false" aria-label="Nintendo DS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="9" rx="1.5" /><rect x="4" y="12.5" width="16" height="9" rx="1.5" /><rect x="8.5" y="4.5" width="7" height="5" rx="0.5" /><rect x="8.5" y="14.5" width="7" height="5" rx="0.5" /><path d="M5.5 17h1.6M6.3 16.2v1.6" /><circle cx="17.7" cy="17" r="0.7" /></svg><span>DS</span></button>
+        <button type="button" class="sys" data-name="Nintendo 3DS" data-text="Runs on Azahar. Catridge installs it and keeps it up to date." style="--own:#d12228" aria-pressed="false" aria-label="Nintendo 3DS"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="9" rx="1.5" /><rect x="5" y="12.5" width="14" height="9" rx="1.5" /><rect x="8" y="4.5" width="8" height="5" rx="0.6" /><path d="M7.5 16.5h2M8.5 15.5v2M14.5 16.5h2" /></svg><span>3DS</span></button>
+        <button type="button" class="sys" data-name="Xbox" data-text="Runs on xemu. Catridge installs it and keeps it up to date." style="--own:#5d9e2f" aria-pressed="false" aria-label="Xbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="2" /><circle cx="12" cy="11.5" r="2.4" /><path d="M6 15h3M15 15h3" /></svg><span>Xbox</span></button>
+        <button type="button" class="sys" data-name="Xbox 360" data-text="Runs on Xenia Canary. Catridge installs it and keeps it up to date." style="--own:#7cbb00" aria-pressed="false" aria-label="Xbox 360"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8c-1 3-1 6 0 9-1 3-1 6 0 9H8c1-3 1-6 0-9 1-3 1-6 0-9z" /><circle cx="12" cy="8" r="1" /></svg><span>360</span></button>
+        <button type="button" class="sys" data-name="PC" data-text="Your Windows games too. Drop in a folder, an .exe or an archive." style="--own:#8ea3c4" aria-pressed="false" aria-label="PC"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.6" /><path d="M9 20h6M12 16v4" /></svg><span>PC</span></button>
+    </div>
+
+    <section id="show">
+      <h2>From a file on your PC to playing</h2>
+      <div class="show__tabs">
+        <button type="button" class="tab" data-clip="play" data-say="Press Play, and the cover opens into the game." aria-pressed="true">Press Play</button>
+        <button type="button" class="tab" data-clip="pc" data-say="Drop a PC game's folder on Catridge. It finds the program and the artwork, and the game is ready to play." aria-pressed="false">Add a PC game</button>
+        <button type="button" class="tab" data-clip="rom" data-say="Console games go in the same way. Catridge knows the system and starts the right emulator for you." aria-pressed="false">Add a console game</button>
+        <button type="button" class="tab hold" id="hold" aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+      </div>
+      <video class="shot" id="clip" width="1440" height="900" muted playsinline preload="none" poster="shots/play.webp" aria-label="Catridge starting a game"></video>
+      <p class="show__say" id="say" aria-live="polite"></p>
+      <p class="show__note">Recorded in Catridge's own interface, with the copying sped up. Each clip ends on the game's artwork, not on gameplay.</p>
+    </section>
+
+    <section id="look">
+      <h2>Your games, front and center</h2>
+      <div class="look">
+        <button type="button" class="look__big"><img class="shot" src="shots/home.webp" width="2160" height="1350" loading="lazy" alt="Catridge's Home: Elden Ring ready to continue, with recently played games below"><span>Home picks up where you left off</span></button>
+        <button type="button"><img class="shot" src="shots/library.webp" width="2160" height="1350" loading="lazy" alt="The library, with PC and console games side by side"><span>PC and console games in one library</span></button>
+        <button type="button"><img class="shot" src="shots/game.webp" width="2160" height="1350" loading="lazy" alt="Stray's page, with its artwork, reviews and how long it takes to beat"><span>A page for every game, in its own colors</span></button>
+        <button type="button" class="look__big"><img class="shot" src="shots/console.webp" width="2160" height="1350" loading="lazy" alt="Console mode: large covers, made for a controller"><span>Console mode, for the TV and a controller</span></button>
+      </div>
+      <dialog id="zoom" aria-label="Screenshot"><img alt=""></dialog>
+    </section>
+
+    <section>
+      <h2>The setup is Catridge's job</h2>
+      <div class="does">
+        <article class="w7 lit"><h3>Emulators that look after themselves</h3><p>Catridge downloads each emulator from its official source, checks the file, and keeps it up to date. Graphics, sound and per-game settings are all changed in Catridge, so you never have to open an emulator.</p></article>
+        <article class="w5"><h3>Controllers set up once</h3><p>Map your controller in one place, and Catridge writes that setup for every emulator.</p></article>
+        <article class="w5"><h3>Made for the sofa too</h3><p>Console mode turns your PC into a console: full screen, controller only, from the library to the on-screen keyboard.</p></article>
+        <article class="w7"><h3>PC games belong here too</h3><p>Drop in a folder, an .exe or an archive. Catridge finds the game's program and its artwork, and can back up its saves. If you'd rather keep a game away from the rest of your PC, run it in a sandbox.</p></article>
+      </div>
+    </section>
+
+    <section class="bring">
+      <h2>You bring the games</h2>
+      <div>
+        <p><strong>Catridge comes without games, BIOS files, firmware or keys,</strong> and never links to any. Use copies of what you own.</p>
+        <p>Some systems need files from your own console before their games start. Catridge tells you which ones are missing.</p>
+      </div>
+    </section>
+
+    <section class="last">
+      <svg class="kit" aria-hidden="true"><use href="#kitten"/></svg>
+      <h2>Get Catridge</h2>
+      <a class="get" data-get href="https://github.com/exacting-hook/catridge-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+      <p class="hash" id="hash" hidden></p>
+    </section>
+  </main>
+  <footer>Catridge isn't affiliated with Sony, Nintendo, Microsoft or the makers of the emulators it sets up. Names and game artwork belong to their owners.</footer>
+</div>
+<script>
+// The clips: played while they're on screen, one after the other. With reduced motion they wait for the button.
+const clip = document.getElementById("clip"), hold = document.getElementById("hold"), tabs = [...document.querySelectorAll("[data-clip]")];
+let held = matchMedia("(prefers-reduced-motion:reduce)").matches, seen = false;
+const mark = () => { hold.setAttribute("aria-label", held ? "Play the video" : "Pause the video"); hold.querySelector("path").setAttribute("d", held ? "M7 4l13 8-13 8z" : "M6 4h4v16H6zM14 4h4v16h-4z"); };
+const run = () => { if (seen && !held) clip.play().catch(() => { held = true; mark(); }); else clip.pause(); };
+function choose(t) {
+  for (const x of tabs) x.setAttribute("aria-pressed", String(x === t));
+  document.getElementById("say").textContent = t.dataset.say;
+  clip.poster = `shots/${t.dataset.clip}.webp`;
+  clip.src = `shots/${t.dataset.clip}.mp4`;
+  clip.setAttribute("aria-label", t.dataset.say);
+  run();
+}
+for (const t of tabs) t.addEventListener("click", () => { held = false; mark(); choose(t); });
+hold.addEventListener("click", () => { held = !held; mark(); run(); });
+clip.addEventListener("ended", () => choose(tabs[(tabs.findIndex((t) => t.getAttribute("aria-pressed") === "true") + 1) % tabs.length]));
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.35 }).observe(clip);
+mark();
+choose(tabs[0]);
+const zoom = document.getElementById("zoom");
+document.querySelector(".look").addEventListener("click", (e) => { const i = e.target.closest("button")?.querySelector("img"); if (!i) return; zoom.firstElementChild.src = i.src; zoom.firstElementChild.alt = i.alt; zoom.showModal(); });
+zoom.addEventListener("click", () => zoom.close());
+const root = document.documentElement, shelf = document.getElementById("shelf"), systems = [...shelf.children];
+const art = document.getElementById("art"), nameEl = document.getElementById("name"), textEl = document.getElementById("text");
+const start = { art: art.innerHTML, name: nameEl.textContent, text: textEl.textContent };
+function pick(b) {
+  const on = b && b.getAttribute("aria-pressed") !== "true";
+  for (const s of systems) s.setAttribute("aria-pressed", String(on && s === b));
+  root.style.setProperty("--tint", on ? `color-mix(in oklab, ${b.style.getPropertyValue("--own")} 62%, white)` : "#ff9350");
+  if (on) {
+    const svg = b.querySelector("svg").cloneNode(true);
+    svg.setAttribute("class", "line");
+    for (const el of svg.children) el.setAttribute("pathLength", "1");
+    art.replaceChildren(svg);
+  } else art.innerHTML = start.art;
+  nameEl.textContent = on ? b.dataset.name : start.name;
+  textEl.textContent = on ? b.dataset.text : start.text;
+}
+shelf.addEventListener("click", (e) => { const b = e.target.closest(".sys"); if (b) pick(b); });
+shelf.addEventListener("keydown", (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = systems.indexOf(document.activeElement);
+  if (!step || i < 0) return;
+  e.preventDefault();
+  const next = systems[(i + step + systems.length) % systems.length];
+  next.focus();
+  if (next.getAttribute("aria-pressed") !== "true") pick(next);
+});
+// The newest version, straight from GitHub. Without an answer the buttons still open its release page.
+fetch("https://api.github.com/repos/exacting-hook/catridge-releases/releases/latest").then((r) => (r.ok ? r.json() : Promise.reject())).then((r) => {
+  const file = r.assets.find((a) => /_x64-setup\.exe$/.test(a.name));
+  if (!file) return;
+  for (const a of document.querySelectorAll("[data-get]")) a.href = file.browser_download_url;
+  const day = new Date(r.published_at).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" });
+  document.querySelector("[data-facts]").textContent = `Version ${r.tag_name.replace(/^v/, "")}, ${day}. ${Math.round(file.size / 1e6)} MB, free, 64-bit. Updates itself.`;
+  if (file.digest) { const h = document.getElementById("hash"); h.textContent = `${file.name}  SHA-256 ${file.digest.replace("sha256:", "")}`; h.hidden = false; }
+}).catch(() => {});
+</script>
+</body>
+</html>
