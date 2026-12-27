@@ -109,14 +109,14 @@ dialog::backdrop{background:rgba(10,8,6,.88)}
 <div class="wrap">
   <header>
     <a class="brand" href="./"><svg aria-hidden="true"><use href="#kitten"/></svg>Catridge</a>
-    <a class="past" href="https://github.com/exacting-hook/catridge-releases/releases">All versions</a>
+    <a class="past" href="https://github.com/swzo1/catridge-releases/releases">All versions</a>
   </header>
   <main>
     <div class="hero">
       <div>
         <h1>Every game you own, in one library.</h1>
         <p class="lead">Catridge puts your console and PC games side by side, and takes care of the emulators behind them. Pick a game, press Play, and only the game shows.</p>
-        <a class="get" data-get href="https://github.com/exacting-hook/catridge-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <a class="get" data-get href="https://github.com/swzo1/catridge-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
         <p class="facts" data-facts>Free, 64-bit. Updates itself.</p>
       </div>
       <div class="stage" aria-live="polite">
@@ -188,7 +188,7 @@ dialog::backdrop{background:rgba(10,8,6,.88)}
     <section class="last">
       <svg class="kit" aria-hidden="true"><use href="#kitten"/></svg>
       <h2>Get Catridge</h2>
-      <a class="get" data-get href="https://github.com/exacting-hook/catridge-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+      <a class="get" data-get href="https://github.com/swzo1/catridge-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
       <p class="hash" id="hash" hidden></p>
     </section>
   </main>
@@ -243,7 +243,7 @@ shelf.addEventListener("keydown", (e) => {
   if (next.getAttribute("aria-pressed") !== "true") pick(next);
 });
 // The newest version, straight from GitHub. Without an answer the buttons still open its release page.
-fetch("https://api.github.com/repos/exacting-hook/catridge-releases/releases/latest").then((r) => (r.ok ? r.json() : Promise.reject())).then((r) => {
+fetch("https://api.github.com/repos/swzo1/catridge-releases/releases/latest").then((r) => (r.ok ? r.json() : Promise.reject())).then((r) => {
   const file = r.assets.find((a) => /_x64-setup\.exe$/.test(a.name));
   if (!file) return;
   for (const a of document.querySelectorAll("[data-get]")) a.href = file.browser_download_url;
