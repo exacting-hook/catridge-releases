@@ -47,6 +47,33 @@
      "sha256": "6b1f6822c8d2997a983806f79a2cd2e93a432668ea84b34bd323ffeb1f28914a"
     }
    }
+  },
+  {
+   "console": "pc",
+   "ids": [
+    "sgdb-5277816",
+    "ELDEN RING"
+   ],
+   "title": "Elden Ring (PC)",
+   "art": {
+    "cover": {
+     "file": "pc/elden-ring/cover.png",
+     "sha256": "5aef17866b2d648fe17302c85b9cc978b06c1d873236350467e4f159bd682d7c",
+     "frame": {
+      "x": 45.38008773391082,
+      "y": 31.19047619047619,
+      "zoom": 1
+     }
+    },
+    "background": {
+     "file": "pc/elden-ring/background.png",
+     "sha256": "4a5ee17d709036492c2ad81134a7b4fcd48770186dad4a541517da25acee5a06"
+    },
+    "logo": {
+     "file": "pc/elden-ring/logo.png",
+     "sha256": "796b952518965505d859622baa7ce0e9518adc3e24fb63e65b0723255c98dd78"
+    }
+   }
   }
  ]
 }
