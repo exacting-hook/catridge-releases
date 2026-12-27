@@ -1,5 +1,5 @@
 # Catridge's weekly backup of the recompiled games it offers, so players can still install a project whose host is down
-# or has moved (Catridge's src-tauri/src/recomps/backups.rs reads it). Runs in exacting-hook/catridge-releases with its own
+# or has moved (Catridge's src-tauri/src/recomps/backups.rs reads it). Runs in swzo1/catridge-releases with its own
 # token: tools/recomp-plan.mjs picks each marketplace plugin's release (Catridge's rules), tools/recomp-backup.mjs checks
 # every file's SHA-256 and keeps it in the `recomp-backups` release. A project that's down keeps its last copy.
 #

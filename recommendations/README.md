@@ -15,7 +15,7 @@ Games that were already in the library before this feature only get the button.
 | What | Where |
 |---|---|
 | Builder, tests, userscript, hand-added pages | `recommendations/` in the Catridge source repo (this folder) |
-| Published list | `recommendations/v1/` in the public `exacting-hook/catridge-releases` repo, served from `https://raw.githubusercontent.com/exacting-hook/catridge-releases/main/recommendations/v1/` |
+| Published list | `recommendations/v1/` in the public `swzo1/catridge-releases` repo, served from `https://raw.githubusercontent.com/swzo1/catridge-releases/main/recommendations/v1/` |
 | Wiki backup (every game page's source) | the `rpcs3-wiki-backup` release of `catridge-releases`, one file `rpcs3-wiki-backup-<date>.json` |
 | Publishing script | `tools/update-recommendations.mjs` in the source repo |
 | Scheduled rebuild | `.github/workflows/recommendations.yml` in `catridge-releases` (a copy of `workflow.yml`) |

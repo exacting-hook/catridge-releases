@@ -390,7 +390,7 @@ export function writeLayout(out, entries, today) {
 async function refresh(emulator, page, file) {
   const url = `${WIKIS[emulator].base}?title=${encodeURIComponent(page)}&action=raw`;
   try {
-    const r = await fetch(url, { headers: { "User-Agent": "CatridgeRecommendations/1 (+https://github.com/exacting-hook/catridge-releases)" } });
+    const r = await fetch(url, { headers: { "User-Agent": "CatridgeRecommendations/1 (+https://github.com/swzo1/catridge-releases)" } });
     const body = await r.text();
     if (r.ok && body.includes("{{vginfobox")) {
       writeFileSync(file, body);

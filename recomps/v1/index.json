@@ -44,8 +44,8 @@
     {
       "id": "gta6-build",
       "file": "gta6-build.js",
-      "version": 4,
-      "sha256": "661933e388366782c6fdd06aa5b9f65d12c9b5bbfbf1bf4550289898cfa7e655"
+      "version": 5,
+      "sha256": "f64705d28ee326ca70d2a258b45ea5b5080de134f6d938e4497c4d5a5daee315"
     },
     {
       "id": "lasrecomp",

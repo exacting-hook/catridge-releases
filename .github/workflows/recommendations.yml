@@ -1,4 +1,4 @@
-# Copied to .github/workflows/recommendations.yml in exacting-hook/catridge-releases by
+# Copied to .github/workflows/recommendations.yml in swzo1/catridge-releases by
 # tools/update-recommendations.mjs. Rebuilds recommendations/v1/ (index.json + one file per
 # game) from the wiki backup on the `rpcs3-wiki-backup` release and the hand-added .wiki
 # pages: every two days, when the builder or a page changes, and on demand (Actions →

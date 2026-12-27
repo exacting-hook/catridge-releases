@@ -10,7 +10,7 @@
 // already there with the same SHA-256 isn't sent again. A project the plan couldn't read this week keeps last week's copy;
 // one that left the catalog, or whose license doesn't allow passing builds on, is removed.
 //
-// Environment: GH_TOKEN (writes to the repository), REPO (default exacting-hook/catridge-releases), BUDGET_MINUTES (300),
+// Environment: GH_TOKEN (writes to the repository), REPO (default swzo1/catridge-releases), BUDGET_MINUTES (300),
 // DRY_RUN=1 (check and print, upload nothing).
 import { createHash } from "node:crypto";
 import { createWriteStream, openAsBlob, readFileSync, rmSync, mkdtempSync, statSync } from "node:fs";
@@ -20,7 +20,7 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { makePlan } from "./recomp-plan.mjs";
 
-const REPO = process.env.REPO || "exacting-hook/catridge-releases";
+const REPO = process.env.REPO || "swzo1/catridge-releases";
 const TAG = "recomp-backups";
 
 const INDEX = "backups.json";

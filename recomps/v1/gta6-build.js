@@ -1,5 +1,5 @@
 // Catridge Build (GTA VI; called "friends build" until 2026-12-11): one channel that always installs the release the owner publishes as the newest on
-// github.com/exacting-hook/americas-builds (public; the repo's own pages never name the game, by the owner's wish). Each release is a compiled PC compatibility build (Vodka, larp…) with
+// github.com/swzo1/americas-builds (public; the repo's own pages never name the game, by the owner's wish). Each release is a compiled PC compatibility build (Vodka, larp…) with
 // the owner's mods and defaults, run against the player's own Xbox Series copy of Grand Theft Auto VI (1.0.2.1).
 // Catridge only downloads, checks and runs the releases; the player's copy stays where it is, read only.
 //
@@ -24,7 +24,7 @@ catridge.recomp({
   game: "Grand Theft Auto VI",
   console: "xboxseries",
   summary: "Grand Theft Auto VI from your own Xbox Series copy, run by the PC build the owner compiled, with the owner's mods and settings. Updates when the owner publishes one, and asks first.",
-  homepage: "https://github.com/exacting-hook/americas-builds",
+  homepage: "https://github.com/swzo1/americas-builds",
   license: "GPL-3.0",
   install: "releases",
   manifest: "gta6-build.json",
@@ -33,7 +33,7 @@ catridge.recomp({
   copy_hint: "Drag the folder of your own Xbox Series copy (version 1.0.2.1) onto Catridge: the one with game_scarlett_master.exe and MicrosoftGame.Config in it, or one of those two files. It stays where it is; nothing is copied.",
 
   releases: {
-    api: "https://api.github.com/repos/exacting-hook/americas-builds/releases",
+    api: "https://api.github.com/repos/swzo1/americas-builds/releases",
     hosts: ["api.github.com", "github.com", ".githubusercontent.com"],
     windows_asset: "americas-build-{version}-win64.zip",
     trust: "github-digest",
